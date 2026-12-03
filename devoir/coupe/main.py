@@ -5,7 +5,7 @@
 
 class Player:
     """Représentation via un un objet du jouer de la coupe du monde"""
-    
+
     def __init__(self, last_name: str, first_name: str, nationality: str) -> None:
         """
         Constructeur de la classe Player
@@ -24,13 +24,13 @@ class Player:
         self.nationality: str = nationality
         self.teams: list[str] = []
         self.played_matches: dict[tuple[str, str] : int] = dict()
-    
+
     def get_name(self) -> str:
         """
         Retourne le nom complet du joueur sous le format string
         """
         return f"{self.first_name} {self.last_name}"
-    
+
     def add_match(self, team1: str, team2: str, number_of_goal: int) -> None:
         """
         add a match to the played_matches dictionary
@@ -41,31 +41,31 @@ class Player:
         This mean that if you need to modify a match for any reason, you need to know he order you input the two team to be sure you modify the correct match
         """
         self.played_matches[(team1, team2)] = number_of_goal
-    
+
     def total_goals(self) -> int:
         """
         Return the sum of the goal scored by the player using played_matches
         The sum is return as an integer
         """
         return sum(self.played_matches.values())
-    
+
     def total_matches(self) -> int:
         """
         Return the number of match played by the player using played_matches
         The return value is an integer
         """
         return len(self.played_matches)
-    
+
     def __str__(self) -> str:
         """
         return a given string who create a simple recap of the current state of the class
         """
         return f"Player «{self.first_name} {self.last_name}, {self.teams}, {self.total_goals()} buts en {self.total_matches()} matchs»"
-    
+
     def read_matches_from_file(self, file_path: str) -> None:
         """
         Read from a file the match who happend and inject the data inside the add_match
-        
+
         file_path: take a file path to the file who containt the data
 
         expected format for the file:
@@ -81,11 +81,11 @@ class Player:
                 tmp = line.split(',')
                 tmp[2] = int(tmp[2])
                 self.add_match(*tmp)
-    
+
     def write_matches_to_file(self, file_path: str, mode: str ="a") -> None:
         """
         Write to a file the match who happend from the data inside the add_match variable
-        
+
         file_path: take a file path to the file who containt the data
 
         mode: by default append the data but can be change to trunk the file before the write
